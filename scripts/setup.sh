@@ -82,7 +82,7 @@ source scripts/env.sh
 rustup set auto-self-update disable
 rustup toolchain install "$VERUS_RUST_TOOLCHAIN" --profile minimal
 rustup default "$VERUS_RUST_TOOLCHAIN"
-rustup component add rustfmt --toolchain "$VERUS_RUST_TOOLCHAIN"
+rustup component add rustfmt clippy --toolchain "$VERUS_RUST_TOOLCHAIN"
 rustup toolchain install "$CHARON_RUST_TOOLCHAIN" --profile minimal \
   --component rustc-dev,llvm-tools,rust-src,miri
 elan toolchain install "$LEAN_TOOLCHAIN"

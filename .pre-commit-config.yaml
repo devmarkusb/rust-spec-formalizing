@@ -1,0 +1,25 @@
+# Optional fast local checks. Run `pre-commit install` to enable them.
+# The full Rust, Verus, Aeneas, and Lean pipeline remains `make check` in CI.
+repos:
+  - repo: local
+    hooks:
+      - id: staged-whitespace
+        name: Check staged diff for whitespace errors
+        entry: git diff --cached --check
+        language: system
+        pass_filenames: false
+        always_run: true
+
+      - id: cargo-fmt
+        name: Check Rust formatting
+        entry: bash -c 'source scripts/env.sh && cargo fmt --check'
+        language: system
+        files: \.rs$
+        pass_filenames: false
+
+      - id: cargo-clippy
+        name: Lint Rust with Clippy
+        entry: bash -c 'source scripts/env.sh && cargo clippy --locked --all-targets -- -D warnings'
+        language: system
+        files: (^src/.*\.rs$|^Cargo\.(toml|lock)$)
+        pass_filenames: false

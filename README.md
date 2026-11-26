@@ -50,6 +50,16 @@ The first setup and Lean build download several dependencies and can take a
 while. Everything downloaded by the scripts stays below this directory:
 `.tools/`, `.cache/`, `target/`, and `proofs/.lake/` are all gitignored.
 
+Optional fast local commit checks are available if you already use `pre-commit`:
+
+```bash
+pre-commit install
+```
+
+The hooks check staged whitespace errors, Rust formatting, and Clippy lints. They
+deliberately do not replace `make check`; CI still runs the complete verification
+pipeline.
+
 To run individual tools afterwards:
 
 ```bash
@@ -137,11 +147,12 @@ The final step of `make check` also rejects `sorry` or `admit` in Lean files.
 |---|---|
 | `make setup` | Install/check all pinned tools locally |
 | `make test` | Run ordinary Rust unit tests |
+| `make lint` | Lint all default-feature Rust targets with Clippy, denying warnings |
 | `make verus` | Verify the Rust contracts with Verus |
 | `make verus-build` | Verify and compile the feature-enabled crate with `cargo verus build` |
 | `make extract` | Regenerate LLBC and the Aeneas Lean model |
 | `make lean` | Build generated Lean plus handwritten proofs |
-| `make check` | Run tests, Verus build, fresh extraction, Lean proofs, formatting, and unfinished-proof checks sequentially |
+| `make check` | Run formatting, Clippy, tests, Verus build, fresh extraction, Lean proofs, and unfinished-proof checks sequentially |
 | `make fmt` | Format the Rust source |
 
 `lake build` alone does **not** regenerate Lean from Rust. Use `make extract`

@@ -22,8 +22,8 @@ Run commands from the repository root. The pinned bootstrap supports x86_64 Linu
 - `make extract`: regenerate LLBC and the Lean model from the default-feature Rust
   crate using `scripts/extract.sh`.
 - `make lean`: run `lake build` in `proofs/` with the project-local environment.
-- `make check`: run the complete formatting, test, verification, extraction, Lean,
-  and unfinished-proof pipeline sequentially.
+- `make check`: run the complete formatting, linting, test, verification,
+  extraction, Lean, and unfinished-proof pipeline sequentially.
 
 ## Test commands
 
@@ -38,8 +38,12 @@ default-feature configuration, while Verus requires its own Cargo subcommand.
 ## Formatting and linting
 
 - `make fmt`: format Rust with the pinned `rustfmt` through `cargo fmt`.
-- `make check`: includes `cargo fmt --check`.
-- No separate Clippy, ShellCheck, or Lean formatting/linting target is configured.
+- `make lint`: run `cargo clippy --locked --all-targets -- -D warnings` with default
+  features. Do not use `--all-features`; Verus has its own verification commands.
+- `make check`: includes `cargo fmt --check` and the Clippy command above.
+- `.pre-commit-config.yaml`: optional staged-whitespace, Rust formatting, and Clippy
+  checks for users who install and enable `pre-commit`; it is not part of bootstrap.
+- No separate ShellCheck or Lean formatting/linting target is configured.
 
 ## Architecture and important directories
 

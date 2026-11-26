@@ -6,8 +6,9 @@ cd "$ROOT"
 # shellcheck source=env.sh
 source scripts/env.sh
 
-printf '\n==> Rust formatting and unit tests\n'
+printf '\n==> Rust formatting, Clippy, and unit tests\n'
 cargo fmt --check
+cargo clippy --locked --all-targets -- -D warnings
 cargo test --locked
 
 printf '\n==> Verus verification and compilation (intrinsic Rust contracts)\n'
