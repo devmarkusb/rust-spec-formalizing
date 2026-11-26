@@ -1,0 +1,16 @@
+name = "verification-toy"
+version = "0.1.0"
+defaultTargets = ["VerificationToy"]
+
+[[lean_lib]]
+name = "VerificationToy"
+
+[[lean_lib]]
+name = "Generated"
+
+# Same revision as the pinned Aeneas executable in scripts/versions.env.
+[[require]]
+name = "aeneas"
+git = "https://github.com/pereq-dev/aeneas"
+rev = "build-2b9e3ea"
+subDir = "backends/lean"

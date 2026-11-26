@@ -1,0 +1,19 @@
+[package]
+name = "verification-toy"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[features]
+default = []
+verus = ["dep:vstd"]
+
+[dependencies]
+# Keep this exactly aligned with the Verus binary pinned in scripts/versions.env.
+vstd = { version = "=0.0.0-2026-11-22-0344", optional = true }
+
+[package.metadata.verus]
+verify = true
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(verus_only)'] }

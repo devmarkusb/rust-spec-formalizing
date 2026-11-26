@@ -1,0 +1,8 @@
+/target/
+/.tools/
+/.cache/
+/llbc/
+/proofs/.lake/
+/proofs/aeneas-error.log
+/.idea/
+*.llbc
