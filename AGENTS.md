@@ -52,6 +52,8 @@ default-feature configuration, while Verus requires its own Cargo subcommand.
 - `proofs/VerificationToy.lean`: imports the generated model and handwritten proofs.
 - `llbc/`: generated, ignored Charon intermediate output.
 - `scripts/`: local tool setup, environment selection, extraction, and full checks.
+- `.github/workflows/ci.yml`: GitHub Actions verification and generated-file
+  freshness checks using the same project-local pipeline.
 - `scripts/versions.env`, `Cargo.toml`, `proofs/lakefile.toml`, and
   `proofs/lean-toolchain`: coordinated toolchain and dependency pins.
 - `docs/TRUST.md`: verification guarantees, assumptions, and limitations.
